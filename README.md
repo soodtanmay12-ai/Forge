@@ -166,6 +166,44 @@ Replace the app files, then change the `CACHE` version in `sw.js` (for example, 
 - Coach edge-case fixes: consistent 14-day pain window, no assumed body weight for protein targets, safe recent-event filtering, stricter backup validation, correct Ask word matching, and discard tracking after reload.
 - Added a Node regression suite: `node --test tests/coach-regressions.test.cjs`.
 
+## v70 - Today's insight
+- New Today's insight card (under the session card): one short insight a day from the research and the build, with its confidence, an In Forge line, Read the note and Another insight.
+- New launch insight: a one-line card on a cold open (tap to skip, about 2 s). Not shown for new users or mid-session. It is a short deliberate screen, not a loader.
+- Progress > Library > Insights lists all 34. You > Profile > Appearance has On/Off switches for the card and the launch insight.
+- Every insight comes from a Library note or the handover; nothing new was researched this round (see the v70 RESEARCH LOG in the in-code handover).
+
+## v69
+
+- Research round on the whole app. The recomposition engine now reads logged calories, and will not suggest a further cut when the log sits 300 kcal or more below the estimated burn while weight and waist are flat (the log probably misses food).
+- The cut calorie target is 20% under burn but never more than 500 kcal a day.
+- Two new Library notes (accuracy of reps left, food logs run low) and a corrected handover (deload is signal-driven, not every sixth week).
+- The HANDOVER v69 changelog and research log list what was checked and left unchanged (rest times, progression, estimated one-rep max, missed-day rules) and what was not read.
+
+## v68
+
+- Edge-case fixes in the v67 nutrition code: no more NaN or phantom burn from sets without a reps-left value or empty sessions; a session timer left running is limited to what the sets suggest; absurd body weights and calorie targets are ignored; age must be 18 or more; quote characters in custom food names are escaped; weekly sums are safe against bad saved values; calibration now corrects only the resting part and refuses when logs and scale disagree wildly; a goal chosen in Body details no longer freezes. Full list in the HANDOVER changelog (v68).
+
+## v67
+
+- Foods now carry Indian figures (IFCT 2017 per 100 g, with stated cooking assumptions): chapati, rice bowl, glass of milk, bowl of dal, plus paneer, banana, groundnuts and more under More foods. Every portion is editable in Edit portions.
+- Protein and calories are scored per day. Today shows progress; past days get a 0-100 score. A Calories and deficit card shows burn, intake and deficit, and the finish screen shows an Estimated burn for the session.
+- Burn uses Mifflin-St Jeor x a lifestyle factor, plus the logged session (MET method, plus or minus 25%). After about three weeks of logs and weigh-ins Forge can calibrate the formula to you.
+- Research rule: all research done for any change, with sources, how each was read, values used and what was not verified, now goes into the HANDOVER block (RESEARCH LOG) in the same delivery. See rule 8 there.
+
+## v66
+
+- Your split now starts on Monday with chest and triceps. Abs are trained four times a week and forearms four times, two sets each, spread through the week.
+- Protein counter on Today: tap + for chicken (grams per tap), eggs and protein scoops, and − to undo. Scoop size (26 g to start), chicken step and the protein per food are editable under You > Profile > Protein counter or Edit portions on Today.
+
+## v65
+
+- Your split is now the default: back + biceps + forearms, chest + triceps + abs, shoulders + legs + hips, each twice a week, with posture and anterior pelvic tilt drills (breathing, dead bug, glute bridge, half-kneeling glute squeeze, wall slides) built in. Switch back to the old Forge split any time in Plan.
+
+## v64
+
+- Your own exercises: pec fly machine, seated cable high-to-low fly, preacher machine, standing calf machine, machine shoulder press, barbell and dumbbell curls and bench dips, all drawn the way you do them. The default plan and the Classic split are rebuilt around your list.
+- Change exercise during a live session: tap the link under the exercise name. Logged sets stay, the remaining sets move to the new exercise.
+
 ## v63
 
 - Review fixes: restored the broken doctype (stray text at the top of the page and quirks mode), saved Coach events when the app is hidden, Off-day aware Coach Brief and Ask, bodyweight drills no longer show 0 kg, calorie questions answered in Ask, changelog order corrected.
