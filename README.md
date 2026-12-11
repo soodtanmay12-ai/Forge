@@ -218,3 +218,10 @@ Replace the app files, then change the `CACHE` version in `sw.js` (for example, 
 - Protein advice, fatigue, recomposition, Forge Score, weekly quests, badges and Coach now use one current measured-weight source. Future-dated measurements are ignored; protein targets are withheld until a weight is logged.
 - Coach records usefulness feedback in its backed-up event ledger, keeps safety alerts visible, and hides a repeated lower-priority cue for 14 days when marked not relevant. Short follow-up questions are recognized and clarified against the preceding Ask.
 - Service-worker cache bumped to `forge-v61`.
+
+**v71**: five tabs (Today, Train, Fuel, Progress, You). Today is feedback only; Train has the week pathway and a docked Start / Resume bar; Fuel takes protein and calories. Exercise pages (plan, technique, resistance, FAQ, muscles, history), warm-up ramp, You > Muscles and Records, optional film grain. Fixes the Start session state after a short session and three text leaks.
+
+**v72**: fixes the session ending early when the last exercise is picked from the list, adds a two-beep sound and pulse at 15 s of rest (Rest sounds On/Off in You > Profile), shows treadmill totals while recording and saving, and lets you edit any saved treadmill session.
+
+**v73**: data-safety release. A change that cannot be saved is now undone and reported instead of shown as saved; a window that finds newer data from another Forge window reloads it instead of overwriting it; restoring a backup only discards an unfinished workout after the restore has been saved; a discarded treadmill session stays discarded; the treadmill no longer loses short intervals or mis-attributes time after 200 segments; blank manual fields are rejected; editing a session keeps untouched durations exactly; all older treadmill sessions can be opened (Show all); Rest vibration has its own On/Off switch (Rest sounds is audio only); body details are saved. Not in the text backup, on purpose: unfinished workouts and treadmill sessions (Forge warns when one is open), progress photos, and device settings such as theme, film grain, rest sound and rest vibration.
+
