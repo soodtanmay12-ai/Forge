@@ -32,7 +32,7 @@ with sync_playwright() as p:
             pg.add_init_script("if(!localStorage.getItem('__seeded')){localStorage.setItem('__seeded','1');" + seed + "}")
         pg.goto(URL)
         pg.wait_for_timeout(500)
-        pg.evaluate("localStorage.setItem('gt-v','73')")  # hide what's-new sheet
+        pg.evaluate("localStorage.setItem('gt-v','74')")  # hide what's-new sheet
         return pg, errs, c
 
     def click_ask(pg, label):
@@ -217,7 +217,7 @@ with sync_playwright() as p:
     pg.evaluate("document.getElementById('ob')&&document.getElementById('ob').remove();localStorage.setItem('gt-v','72');whatsNew()"); pg.wait_for_timeout(200)
     v = pg.evaluate("localStorage.getItem('gt-v')")
     txt = pg.evaluate("$('#sh').textContent.slice(0,120)")
-    rec('T15 release notes marker is v73', v == '73' and 'keeping your records safe' in pg.evaluate("$('#sh').textContent"), f'{v} {txt[:60]}')
+    rec('T15 release notes marker is v74', v == '74' and 'Body fat, a better resting rate' in pg.evaluate("$('#sh').textContent"), f'{v} {txt[:60]}')
     c.close()
 
     # ---------- T16 normal flows still work

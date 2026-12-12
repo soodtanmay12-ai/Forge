@@ -15,13 +15,13 @@ with sync_playwright() as p:
     def fresh():
         c=b.new_context(viewport={'width':390,'height':844},service_workers='block'); pg=c.new_page(); errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto(URL); pg.wait_for_timeout(500)
-        pg.evaluate("localStorage.setItem('gt-v','73');document.getElementById('ob')&&document.getElementById('ob').remove()")
+        pg.evaluate("localStorage.setItem('gt-v','74');document.getElementById('ob')&&document.getElementById('ob').remove()")
         return pg,errs,c
     def toasts(pg): return pg.evaluate("[...document.querySelectorAll('.toast')].map(x=>x.textContent)")
     # T15 what's new
     pg,errs,c=fresh()
     pg.evaluate("localStorage.setItem('gt-v','72');whatsNew()"); pg.wait_for_timeout(200)
-    rec('T15 release notes show once and mark v73', pg.evaluate("localStorage.getItem('gt-v')")=='73' and 'keeping your records safe' in pg.evaluate("$('#sh').textContent"))
+    rec('T15 release notes show once and mark v74', pg.evaluate("localStorage.getItem('gt-v')")=='74' and 'Body fat, a better resting rate' in pg.evaluate("$('#sh').textContent"))
     pg.evaluate("closeSheet()"); pg.wait_for_timeout(500); pg.evaluate("whatsNew()"); pg.wait_for_timeout(100)
     rec('T15b not shown twice', pg.evaluate("$('#sh').textContent")=='' )
     c.close()

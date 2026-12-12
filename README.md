@@ -4,6 +4,12 @@
 2. In Repo Settings > Pages, choose Deploy from branch > `main` > `/ (root)`. Wait for the site to publish.
 3. Open the published URL on your phone. Android Chrome: menu > Install app. iPhone Safari: Share > Add to Home Screen.
 
+## Food and session editing (v76)
+
+- Fuel > Log any food: search 90 Indian raw foods and 51 cooked dishes, estimate a dish you do not know (pick the closest dish, how it was cooked and the portion; you get a range), or build a custom meal from raw or cooked ingredients and save it for good. Protein, carbs and fat show for the day.
+- After a finished session the bar offers Edit session instead of Train again; swipe the bar away to dismiss it. Today keeps an Edit today's session row to add or delete logged sets and exercises.
+- Food values are Indian food-table figures entered from memory, not each re-read against the IFCT PDF; see the v76 changelog in index.html.
+
 ## Data and offline use
 
 - Training data is stored in browser storage for this exact site URL. Keep using the same URL and create backups in Progress > Data before replacing the site or changing its address.
@@ -225,3 +231,18 @@ Replace the app files, then change the `CACHE` version in `sw.js` (for example, 
 
 **v73**: data-safety release. A change that cannot be saved is now undone and reported instead of shown as saved; a window that finds newer data from another Forge window reloads it instead of overwriting it; restoring a backup only discards an unfinished workout after the restore has been saved; a discarded treadmill session stays discarded; the treadmill no longer loses short intervals or mis-attributes time after 200 segments; blank manual fields are rejected; editing a session keeps untouched durations exactly; all older treadmill sessions can be opened (Show all); Rest vibration has its own On/Off switch (Rest sounds is audio only); body details are saved. Not in the text backup, on purpose: unfinished workouts and treadmill sessions (Forge warns when one is open), progress photos, and device settings such as theme, film grain, rest sound and rest vibration.
 
+
+## v74: body fat, resting rate and recomposition timeline
+
+- Progress > Body has two new cards: Body fat (tape, relative fat mass, skinfolds, smart scale or lab scan, combined with a plus-or-minus) and Recomposition timeline (weeks to a target body fat, with a likely range and three eating scenarios).
+- Photos are not turned into a number. The full reasoning, sources and what was not verified are in the HANDOVER block inside `index.html` (v74 changelog and RESEARCH LOG).
+- With a body-fat estimate, the resting rate comes from fat-free mass. In Fuel, mark days you logged everything ("Log quality"); Forge learns your real burn from those days.
+- Fixes a v73 bug: the Recomposition card never showed on Progress > Body.
+- Tests: `python3 tests/v74_bodyfat.py 8721` (new), plus the two existing suites.
+- Upgrade: replace the files on GitHub Pages at the same URL; your data is kept, old backups restore as before.
+
+## v75: set controls
+
+- On the exercise screen, under "Set x of n": a minus and a plus change the number of sets for this session, and an i explains why the exercise has that many (weekly volume, band, planner changes).
+- A set you removed makes the session count as short; a set you added does not. The plan for next week is unchanged.
+- Tests: `python3 tests/v75_sets.py 8731`.
